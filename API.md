@@ -34,6 +34,12 @@ POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-customer
 ```curl
 curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-customer
 ```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | Api Key
 
 #### Example request body
 
@@ -70,14 +76,23 @@ Property | Description
 
 ```json
 {
-  "owner": "{username}",
-  "id": "{wobble_id}",
-  "name": null,
-  "description": null,
-  "created": "{timestamp}",
-  "modified": "{timestamp}"
+  "success": true,
+  "data": {
+    "id": {new_customer_id}
+  }
 }
 ```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "First name is required"
+}
+```
+
+
 
 
 This is our high-quality wobbles API. You can use this API to request
