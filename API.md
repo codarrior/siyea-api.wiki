@@ -80,7 +80,7 @@ Property | Description
 {
   "success": true,
   "data": {
-    "id": {new customer id}
+    "id": "{new customer id}"
   }
 }
 ```
@@ -151,7 +151,7 @@ Property | Description
 {
   "success": true,
   "data": {
-    "id": {updated customer id}
+    "id": "{updated customer id}"
   }
 }
 ```
@@ -227,7 +227,7 @@ Property | Description
 {
   "success": true,
   "data": {
-    "id": {new invoice id}
+    "id": "{new invoice id}"
   }
 }
 ```
@@ -303,7 +303,7 @@ Property | Description
 {
   "success": true,
   "data": {
-    "id": {updated invoice id}
+    "id": "{updated invoice id}"
   }
 }
 ```
@@ -318,3 +318,370 @@ Property | Description
 ```
 
 
+## Payment
+
+### Create Payment
+
+Creates a new payment
+
+```endpoint
+POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-payment
+```
+
+#### Example request
+
+```curl
+curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-payment
+```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | {api key}
+
+#### Example request body
+
+```json
+{
+  "invoice_number": "149861119512532982",
+  "reference_number": "149861119512532982",
+  "unique_user_id": "4214",
+  "deposit_amount": "935.32",
+  "deposit_date": "2017-06-15 19:45:24",
+  "payment_type": "1",
+  "company": "35",
+  "status": "1",
+  "transaction_id": "txn_1AZzvGJSGCNNgLbPuFTUPOmJ",
+  "fee": "8.00",
+  "stripe_fee": "3.52",
+  "stripe_charge_id": "ch_1AZzvGJSGCNNgLbP62Gw0jpe",
+  "stripe_application_fee_id": "ch_1AZzvGDNSyioVWMIgLyqew0B",
+  "reason_past_due": "11",
+  "reason_past_due_desc": "It delayed"
+}
+```
+
+Property | Description
+---|---
+`invoice_number` | the invoice number
+`reference_number` | the reference number
+`unique_user_id` | the unique user id of the customer
+`deposit_amount` | the deposit amount
+`deposit_date` | the deposit date
+`payment_type` | (optional) the payment type
+`company` | the company id
+`status` | (optional) the status
+`transaction_id` | (optional) the transaction id
+`fee` | (optional) the fee
+`stripe_fee` | (optional) the stripe fee
+`stripe_charge_id` | (optional) the stripe charge id
+`stripe_application_fee_id` | (optional) the stripe application fee id
+`reason_past_due` | (optional) the reason number of the past due
+`reason_past_due_desc` | (optional) the reason of the past due
+
+#### Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "deposit_id": "{new payment id}"
+  }
+}
+```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "Invoice number is required"
+}
+```
+
+
+
+### Update Payment
+
+Update existing payment
+
+```endpoint
+POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/update-payment
+```
+
+#### Example request
+
+```curl
+curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/update-payment
+```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | {api key}
+
+#### Example request body
+
+```json
+{
+  "deposit_id": "21",
+  "invoice_number": "149861119512532982",
+  "reference_number": "149861119512532982",
+  "unique_user_id": "4214",
+  "deposit_amount": "935.32",
+  "deposit_date": "2017-06-15 19:45:24",
+  "payment_type": "1",
+  "company": "35",
+  "status": "1",
+  "transaction_id": "txn_1AZzvGJSGCNNgLbPuFTUPOmJ",
+  "fee": "8.00",
+  "stripe_fee": "3.52",
+  "stripe_charge_id": "ch_1AZzvGJSGCNNgLbP62Gw0jpe",
+  "stripe_application_fee_id": "ch_1AZzvGDNSyioVWMIgLyqew0B",
+  "reason_past_due": "11",
+  "reason_past_due_desc": "It delayed"
+}
+```
+
+Property | Description
+---|---
+`deposit_id` | deposit id
+`invoice_number` | (optional) the invoice number
+`reference_number` | (optional) the reference number
+`unique_user_id` | (optional) the unique user id of the customer
+`deposit_amount` | (optional) the deposit amount
+`deposit_date` | (optional) the deposit date
+`payment_type` | (optional) the payment type
+`company` | the company id
+`status` | (optional) the status
+`transaction_id` | (optional) the transaction id
+`fee` | (optional) the fee
+`stripe_fee` | (optional) the stripe fee
+`stripe_charge_id` | (optional) the stripe charge id
+`stripe_application_fee_id` | (optional) the stripe application fee id
+`reason_past_due` | (optional) the reason number of the past due
+`reason_past_due_desc` | (optional) the reason of the past due
+
+#### Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "deposit_id": "{updated payment id}"
+  }
+}
+```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "Something went wrong"
+}
+```
+
+
+
+
+
+
+## External
+
+### Create External
+
+Creates a new payment
+
+```endpoint
+POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-external-payment
+```
+
+#### Example request
+
+```curl
+curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-external-payment
+```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | {api key}
+
+#### Example request body
+
+```json
+{
+  "customer_id": "1006",
+  "payment_date": "2017-03-12",
+  "amount": "950.00",
+  "description": "partial payment",
+  "source": "check",
+  "unique_user_id": "4552",
+  "company": "35",
+}
+```
+
+Property | Description
+---|---
+`customer_id` | customer id
+`payment_date` | the payment date
+`amount` | the amount
+`description` | (optional) the description
+`source` | (optional) the source
+`unique_user_id` | the unique user id
+`company` | the company id
+
+
+#### Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "{new external payment id}"
+  }
+}
+```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "Customer id is required"
+}
+```
+
+
+### Update External Payment
+
+Updates existing external payment
+
+```endpoint
+POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/update-external-payment
+```
+
+#### Example request
+
+```curl
+curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/update-external-payment
+```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | {api key}
+
+#### Example request body
+
+```json
+{
+  "id": "20",
+  "customer_id": "1006",
+  "payment_date": "2017-03-12",
+  "amount": "950.00",
+  "description": "partial payment",
+  "source": "check",
+  "unique_user_id": "4552",
+  "company": "35",
+}
+```
+
+Property | Description
+---|---
+`id` | the id
+`customer_id` | (optional) customer id
+`payment_date` | (optional) the payment date
+`amount` | (optional) the amount
+`description` | (optional) the description
+`source` | (optional) the source
+`unique_user_id` | (optional) the unique user id
+`company` | (optional) the company id
+
+
+#### Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "{updated external payment id}"
+  }
+}
+```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "Something went wrong"
+}
+```
+
+
+
+
+
+
+## API Key
+
+### Get API Key
+
+Get API key for the company
+
+```endpoint
+POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/get-api-key
+```
+
+#### Example request
+
+```curl
+curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/get-api-key
+```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | {api key}
+
+#### Example request body
+
+```json
+{
+  "id": "32",
+  "email": "manager@abc.com",
+}
+```
+
+Property | Description
+---|---
+`id` | the company id
+`email` | the email of the company
+
+
+#### Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "api_key": "{the api key for the company}"
+  }
+}
+```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "Company not exist"
+}
+```
