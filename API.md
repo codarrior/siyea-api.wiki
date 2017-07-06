@@ -1,4 +1,64 @@
-## Wobble
+# Customer
+
+### Create wobble
+
+Creates a new, empty wobble.
+
+```endpoint
+POST /wobbles/v1/{username}
+```
+
+#### Example request
+
+```curl
+curl -X POST https://wobble.biz/wobbles/v1/{username}
+```
+
+```bash
+$ wbl wobbles create
+```
+
+```javascript
+client.createWobble({
+  name: 'example',
+  description: 'An example wobble'
+}, function(err, wobble) {
+  console.log(wobble);
+});
+```
+
+```python
+response = wobbles.create(
+  name='example', description='An example wobble')
+```
+
+#### Example request body
+
+```json
+{
+  "name": "foo",
+  "description": "bar"
+}
+```
+
+Property | Description
+---|---
+`name` | (optional) the name of the wobble
+`description` | (optional) a description of the wobble
+
+#### Example response
+
+```json
+{
+  "owner": "{username}",
+  "id": "{wobble_id}",
+  "name": null,
+  "description": null,
+  "created": "{timestamp}",
+  "modified": "{timestamp}"
+}
+```
+
 
 This is our high-quality wobbles API. You can use this API to request
 and remove different wobbles at a low wibble price.
