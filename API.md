@@ -1,186 +1,431 @@
-# Pretty REST API docs authored in Markdown
+## Wobble
 
-1. Write a Markdown file that describes your REST API -- with some light
-   conventions (see "Conventions" below) to structure to your doc file. E.g.:
+This is our high-quality wobbles API. You can use this API to request
+and remove different wobbles at a low wibble price.
 
-        $ cat api.restdown    # or api.md or index.markdown whatever
-        ---
-        title: My Awesome REST API
-        ---
+### List wobbles
 
-        # My Awesome REST API
+Lists all wobbles for a particular account.
 
-        Some introduction...
+```endpoint
+GET /wobbles/v1/{username} wobbles:read
+```
 
-        # Wuzzers
+#### Example request
 
-        ## GET /wuzzers
+```curl
+$ curl https://wobble.biz/wobbles/v1/{username}
+```
 
-        ...
+```bash
+$ wbl wobbles list
+```
 
-        ## POST /wuzzers
+```javascript
+client.listWobbles(function(err, wobbles) {
+  console.log(wobbles);
+});
+```
 
-        ...
+```python
+wobbles.list()
+```
 
-2. Run it through `restdown` and out pops (a) "api.html", fairly light semantic
-   HTML5 for your API; and (b) "api.json", a JSON representation of your API.
+#### Example response
 
-        $ restdown -m STATICDIR api.restdown
+```json
+[
+  {
+    "owner": "{username}",
+    "id": "{wobble_id}",
+    "created": "{timestamp}",
+    "modified": "{timestamp}"
+  },
+  {
+    "owner": "{username}",
+    "id": "{wobble_id}",
+    "created": "{timestamp}",
+    "modified": "{timestamp}"
+  }
+]
+```
 
-   where "STATICDIR" is a path to your static content served dir.
+### Create wobble
 
-You should now have pretty decent looking REST API docs. Read on for
-details.
+Creates a new, empty wobble.
 
+```endpoint
+POST /wobbles/v1/{username}
+```
 
-# Installation
+#### Example request
 
-    cd /opt             # or whereever you like install apps
-    git clone https://github.com/trentm/restdown.git
-    cd restdown
-    # Optionally checkout a particular release tag. E.g.:
-    #   LATEST_RELEASE_TAG=`git tag -l | grep '[0-9]\+\.[0-9]\+\.[0-9]\+' | tail -1`
-    #   git checkout $LATEST_RELEASE_TAG
-    export PATH=`pwd`/bin:$PATH
+```curl
+curl -X POST https://wobble.biz/wobbles/v1/{username}
+```
 
-Now you should be able to run restdown:
+```bash
+$ wbl wobbles create
+```
 
-    restdown --version
-    restdown --help
+```javascript
+client.createWobble({
+  name: 'example',
+  description: 'An example wobble'
+}, function(err, wobble) {
+  console.log(wobble);
+});
+```
 
+```python
+response = wobbles.create(
+  name='example', description='An example wobble')
+```
 
+#### Example request body
 
-# Conventions
+```json
+{
+  "name": "foo",
+  "description": "bar"
+}
+```
 
-Expected conventions to follow in your restdown document to get nice REST
-API docs.
+Property | Description
+---|---
+`name` | (optional) the name of the wobble
+`description` | (optional) a description of the wobble
 
-- The first `h1` is the API title, and its body is a preface to the API.
-  This first section is exluded from the table of contents (TOC).
+#### Example response
 
-- Subsequent `h1`'s are API section titles. (If your whole API is one logical
-  grouping then you might need that second `h1` anyway. Please [log an
-  issue](https://github.com/trentm/restdown/issues) if that is the case
-  for you so I can gauge popularity.)
+```json
+{
+  "owner": "{username}",
+  "id": "{wobble_id}",
+  "name": null,
+  "description": null,
+  "created": "{timestamp}",
+  "modified": "{timestamp}"
+}
+```
 
-- `h2`'s are API methods. The text of the h2 should be one of the following
-  forms:
+### Retrieve a wobble
 
-        1. "NAME (VERB PATH)" if you name your api methods other than just
-           with the HTTP verb and path. E.g. "ListMachines (GET /:login/machines)".
+Returns a single wobble.
 
-        2. "VERB PATH", E.g. "DELETE /widgets/:uuid"
+```endpoint
+GET /wobbles/v1/{username}/{wobble_id}
+```
 
-        3. "NAME", E.g. "flickr.photos.recentlyUpdated".
+Retrieve information about an existing wobble.
 
-  Note that while the more structured names aren't required, they will help
-  get good docs (including: HTML anchors, table of contents entries,
-  JSON API summary content, etc.).
+#### Example request
 
-- `h3`'s are just normal subsection headers within endpoints, if needed for
-  longer documentation for a particular endpoint.
+```curl
+curl https://wobble.biz/wobbles/v1/{username}/{wobble_id}
+```
 
-- `h4`'s are typically for showing example request and response output for
-  an endpoint. A `pre`-block inside an `h4` will get a CSS class.
+```bash
+$ wbl wobble read-wobble wobble-id
+```
 
+```python
+attrs = wobbles.read_wobble(wobble_id).json()
+```
 
+```javascript
+client.readWobble('wobble-id',
+  function(err, wobble) {
+    console.log(wobble);
+  });
+```
 
-# Brands
+#### Example response
 
-A "brand" is a directory with all of the styling (CSS, JS, images) for a
-restdown-created .html file. The default brand is called "ohthejoy". It was
-originally derived from the styling of <https://api.no.de>, though has
-diverged quite a bit by now. I (or you?) should add more.
+```json
+{
+  "owner": "{username}",
+  "id": "{wobble_id}",
+  "created": "{timestamp}",
+  "modified": "{timestamp}"
+}
+```
 
-The idea is that you can start with the brand here and tweak it to create your
-own style. You can use your own brand files (for your own HTML/CSS/image
-tweaks). Start by copying one of the brands in the restdown/brands directory
-and then use the "-b|--brand" option to restdown. However, if you are happy
-with the existing brand, then just keep using that. :)
+### Update a wobble
 
+Updates the properties of a particular wobble.
 
+```endpoint
+PATCH /wobbles/v1/{username}/{wobble_id}
+```
 
-# Document Metadata
+#### Example request
 
-A restdown document should start with a metadata block like this:
+```curl
+curl --request PATCH https://wobble.biz/wobbles/v1/{username}/{wobble_id} \
+  -d @data.json
+```
 
-    ---
-    key: value
-    ...
-    ---
+```python
+resp = wobbles.update_wobble(
+  wobble_id,
+  name='updated example',
+  description='An updated example wobble'
+  ).json()
+```
 
-At the least, you should provide the "title". Supported metadata keys
-depend on the brand (the metadata is interpolated into the 'header.html.in'
-and 'footer.html.in' files), but typical keys are:
+```bash
+$ wbl wobble update-wobble wobble-id
+```
 
-- **title**: The text for the HTML `<title>`.
+```javascript
+var options = { name: 'foo' };
+client.updateWobble('wobble-id', options, function(err, wobble) {
+  console.log(wobble);
+});
+```
 
-- **mediaroot**: The base URL from which to load the brand media (images, css).
-  If not provided, the default is "media" (i.e. a relative path).
+#### Example request body
 
-- **apisections**: By default *all* h1 sections (except the leading preface section)
-  are presumed to define API methods, i.e. all h2's in them are methods. If
-  this isn't the case for you (perhaps you have some expository sections),
-  then you can explicitly list the sections that include API methods. This
-  is a comma-separated list of h1 section titles. E.g.:
+```json
+{
+  "name": "foo",
+  "description": "bar"
+}
+```
 
-        apisections: Accounts, Data Centers, Widgets
+Property | Description
+---|---
+`name` | (optional) the name of the wobble
+`description` | (optional) a description of the wobble
 
-- **markdown2extras**: A list of "extras" to be used for processing the
-  markdown in the document. Valid values are
-  [the Extra supported by python-markdown2](https://github.com/trentm/python-markdown2/wiki/Extras)
-  (the Markdown processor used by restdown). Note that the "toc",
-  "header-ids" and "markdown-in-html" extras are always turned on. E.g.:
+#### Example response
 
-        markdown2extras: wiki-tables, cuddled-lists
+```json
+{
+  "owner": "{username}",
+  "id": "{wobble_id}",
+  "name": "foo",
+  "description": "bar",
+  "created": "{timestamp}",
+  "modified": "{timestamp}"
+}
+```
 
-- **logo-color** (brands: spartan): A CSS color string (e.g. '#ff5533',
-  'blue') to be used for the `#logo` element.
+### Delete a wobble
 
-- **logo-font-family** (brands: spartan): A CSS `font-family` list of font
-  faces for the `#logo` element. This also supports a font from
-  [Google Web Fonts](http://www.google.com/webfonts) with a "google:"
-  prefix. E.g.:
+Deletes a wobble, including all wibbles it contains.
 
-        logo-font-family: google:Aldrich, Verdana, sans-serif
+```endpoint
+DELETE /wobbles/v1/{username}/{wobble_id}
+```
 
-- **header-font-family** (brands: spartan): A CSS `font-family` list of font
-  faces for the `h1` - `h6` elements. Supports "google:" prefix as above.
+#### Example request
 
-Metadata can also be provided on the command-line with the `-d|--define` option. For example:
+```curl
+curl -X DELETE https://wobble.biz/wobbles/v1/{username}/{wobble_id}
+```
 
-    restdown --define mediaroot=/ index.restdown
+```bash
+$ wbl wobble delete-wobble wobble-id
+```
 
+```python
+resp = wobbles.delete_wobble(wobble_id)
+```
 
-# JSON API Summary
+```javascript
+client.deleteWobble('wobble-id', function(err) {
+  if (!err) console.log('deleted!');
+});
+```
 
-A by-product of building the HTML file from the input Restdown is a JSON
-API summary, that looks something like this:
+#### Example response
 
+> HTTP 204
+
+### List wibbles
+
+List all the wibbles in a wobble. The response body will be a
+WobbleCollection.
+
+```endpoint
+GET /wobbles/v1/{username}/{wobble_id}/wibbles
+```
+
+#### Example request
+
+```curl
+curl https://wobble.biz/wobbles/v1/{username}/{wobble_id}/wibbles
+```
+
+```bash
+$ wbl wobble list-wibbles wobble-id
+```
+
+```python
+collection = wobbles.list_wibbles(wobble_id).json()
+```
+
+```javascript
+client.listWobbles('wobble-id', {}, function(err, collection) {
+  console.log(collection);
+});
+```
+
+#### Example response
+
+```json
+{
+  "type": "Wobble",
+  "wibbles": [
     {
-      "endpoints": [
-        "GET    /wuzzers",
-        "POST   /wuzzers",
-        "DELETE /wuzzers",
-        ...
-      ]
-    }
-
-This might or might not be useful to you. Really it isn't *that* useful
-but can make for a nice endpoints summary for someone `curl`'ing your API.
-
-If you swing with the [expressjs](http://expressjs.com) crowd, here is how
-you can wire this into your project:
-
-    // Show JSON API summary by default, but show the API docs if accepts
-    // HTML (e.g. in a browser).
-    app.get('/', function(req, res) {
-      var accept = req.header("Accept");
-      if (accept && (accept.search("application/xhtml+xml") != -1
-                     || accept.search("text/html") != -1)) {
-        res.sendfile(__dirname + "/docs/api.html");
-      } else {
-        res.header("Content-Type", "application/json");
-        res.sendfile(__dirname + "/docs/api.json");
+      "id": "{wibble_id}",
+      "type": "Wobble",
+      "properties": {
+        "prop0": "value0"
       }
-    });
+    },
+    {
+      "id": "{wibble_id}",
+      "type": "Wobble",
+      "properties": {
+        "prop0": "value0"
+      }
+    }
+  ]
+}
+```
+
+### Insert or update a wibble
+
+Inserts or updates a wibble in a wobble. If there's already a wibble
+with the given ID in the wobble, it will be replaced. If there isn't
+a wibble with that ID, a new wibble is created.
+
+```endpoint
+PUT /wobbles/v1/{username}/{wobble_id}/wibbles/{wibble_id}
+```
+
+#### Example request
+
+```curl
+curl https://wobble.biz/wobbles/v1/{username}/{wobble_id}/wibbles/{wibble_id} \
+  -X PUT \
+  -d @file.geojson
+```
+
+```bash
+$ wbl wobble put-wibble wobble-id wibble-id 'geojson-wibble'
+```
+
+```javascript
+var wibble = {
+  "type": "Wobble",
+  "properties": { "name": "Null Island" }
+};
+client.insertWobble(wibble, 'wobble-id', function(err, wibble) {
+  console.log(wibble);
+});
+```
+
+#### Example request body
+
+```json
+{
+  "id": "{wibble_id}",
+  "type": "Wobble",
+  "properties": {
+    "prop0": "value0"
+  }
+}
+```
+
+Property | Description
+--- | ---
+`id` | the id of an existing wibble in the wobble
+
+#### Example response
+
+```json
+{
+  "id": "{wibble_id}",
+  "type": "Wobble",
+  "properties": {
+    "prop0": "value0"
+  }
+}
+```
+
+### Retrieve a wibble
+
+Retrieves a wibble in a wobble.
+
+```endpoint
+GET /wobbles/v1/{username}/{wobble_id}/wibbles/{wibble_id}
+```
+
+#### Example request
+
+```curl
+curl https://wobble.biz/wobbles/v1/{username}/{wobble_id}/wibbles/{wibble_id}
+```
+
+```bash
+$ wbl wobble read-wibble wobble-id wibble-id
+```
+
+```javascript
+client.readWobble('wibble-id', 'wobble-id',
+  function(err, wibble) {
+    console.log(wibble);
+  });
+```
+
+```python
+wibble = wobbles.read_wibble(wobble_id, '2').json()
+```
+
+#### Example response
+
+```json
+{
+  "id": "{wibble_id}",
+  "type": "Wobble",
+  "properties": {
+    "prop0": "value0"
+  }
+}
+```
+
+### Delete a wibble
+
+Removes a wibble from a wobble.
+
+```endpoint
+DELETE /wobbles/v1/{username}/{wobble_id}/wibbles/{wibble_id}
+```
+
+#### Example request
+
+```javascript
+client.deleteWobble('wibble-id', 'wobble-id', function(err, wibble) {
+  if (!err) console.log('deleted!');
+});
+```
+
+```curl
+curl -X DELETE https://wobble.biz/wobbles/v1/{username}/{wobble_id}/wibbles/{wibble_id}
+```
+
+```python
+resp = wobbles.delete_wibble(wobble_id, wibble_id)
+```
+
+```bash
+$ wbl wobble delete-wibble wobble-id wibble-id
+```
+
+#### Example response
+
+> HTTP 204
