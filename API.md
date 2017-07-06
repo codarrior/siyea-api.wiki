@@ -1,50 +1,70 @@
-## Customer
+## Overview
 
-### Create wobble
+This document gives general explanation of the Siyea API.
 
-Creates a new, empty wobble.
+The basepath of the APIs is 
+https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/
+
+All apis should include Api Key in the header
 
 ```endpoint
-POST /wobbles/v1/{username}
+x-api-key: {api_key}
+```
+
+All apis have content type of application/json
+
+```endpoint
+Content-Type: application/json
+```
+
+All api parameters are included in json format in the request body 
+
+## Customer
+
+### Create Customer
+
+Creates a new customer
+
+```endpoint
+POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-customer
 ```
 
 #### Example request
 
 ```curl
-curl -X POST https://wobble.biz/wobbles/v1/{username}
-```
-
-```bash
-$ wbl wobbles create
-```
-
-```javascript
-client.createWobble({
-  name: 'example',
-  description: 'An example wobble'
-}, function(err, wobble) {
-  console.log(wobble);
-});
-```
-
-```python
-response = wobbles.create(
-  name='example', description='An example wobble')
+curl -X POST https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/add-customer
 ```
 
 #### Example request body
 
 ```json
 {
-  "name": "foo",
-  "description": "bar"
+  "first_name": "Jerry",
+  "last_name": "Conard",
+  "customer_no": "4214",
+  "address": "2935 Southwood Drive - Alameda - SF - CA",
+  "mobile": "3425212",
+  "other_phone": "3421252",
+  "email": "test@gmail.com",
+  "work_contact_number": "12345678",
+  "job_title": "Project Manager",
+  "company_id": "324",
+  "marital_status": "Married"
 }
 ```
 
 Property | Description
 ---|---
-`name` | (optional) the name of the wobble
-`description` | (optional) a description of the wobble
+`first_name` | the first name of the customer
+`last_name` | the last name of the customer
+`customer_no` | the identifier for the customer
+`address` | (optional) the address
+`mobile` | (optional) the mobile number of the customer
+`other_phone` | (optional) the other phone number of the customer
+`email` | (optional) unique email address of the customer
+`job_title` | (optional) the job title
+`company_id` | the unique identifier of the company
+`marital_status` | (optional) "Married" or not
 
 #### Example response
 
