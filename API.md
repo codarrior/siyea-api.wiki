@@ -485,13 +485,73 @@ Property | Description
 ```
 
 
+### Get Payments
+
+Get Payments for the user
+
+```endpoint
+GET https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/get-payments
+```
+
+#### Example request
+
+```curl
+curl -X GET https://sf32e6t40f.execute-api.us-west-2.amazonaws.com/prod/get-payments
+```
+#### Request Header
+
+Key | Value
+---|---
+Content-Type | application/json
+x-api-key | {api key}
+
+#### Example request query
+
+```endpoint
+/get-payments?customer_no=121212&start_date=2017-09-01&end_date=2017-09-29
+```
+
+Property | Description
+---|---
+`customer` | field to identify the customers. Can be any of the following three: <br> {unique_user_id} : the unique user id <br> {customer_no} : the customer number <br> {customer} : the customer id
+`start_date` | (optional) the start date
+`end_date` | (optional) the end date
+
+
+#### Example response
+
+```json
+{
+  "success": true,
+  "data": [
+	  {
+	    "customer_no": "{the customer number}",
+		"amount": "{the payment amount}",
+		"date": "{the payment date}",
+		"company": "{the company id}",
+		"fee": "{fee}",
+		"stripe_fee": "stripe fee"
+	  }
+  ]
+}
+```
+
+#### Example error response
+
+```json
+{
+  "success": false,
+  "message": "Customer not exist"
+}
+```
 
 
 
 
-## External
 
-### Create External
+## External Payment
+
+### Create External Payment
 
 Creates a new payment
 
@@ -623,6 +683,7 @@ Property | Description
   "message": "Something went wrong"
 }
 ```
+
 
 
 
